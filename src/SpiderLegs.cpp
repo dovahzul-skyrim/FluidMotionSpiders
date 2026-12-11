@@ -1,4 +1,5 @@
 #include "SpiderLegs.h"
+#include "Dovahzul.h"
 #include "AnimMath.h"
 #include "Config.h"
 #include "Host.h"
@@ -1190,7 +1191,7 @@ namespace SpiderLegs
 		for (auto& h : lists->highActorHandles) {
 			auto  ptr = h.get();
 			auto* a = ptr.get();
-			if (!a || a == player || !a->Is3DLoaded()) {
+			if (!a || a == player || !a->Is3DLoaded() || Dovahzul::IsPlayer(a)) {
 				continue;
 			}
 			const V3    d = a->GetPosition() - pp;

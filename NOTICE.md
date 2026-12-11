@@ -21,3 +21,11 @@ Modifications Copyright (C) 2026 Tony Torres (tonycubed2).
 
 Built with CommonLibSSE-NG (GPL-3.0-or-later WITH Modding Exception AND GPL-3.0 Linking Exception);
 see `CommonLibSSE-NG-EXCEPTIONS.md` and `THIRD_PARTY_NOTICES.md`.
+
+## Dovahzul changes (December 2026)
+
+Modifications Copyright (C) 2026 Dovahzul (https://github.com/dovahzul-skyrim/FluidMotionSpiders, branch `dovahzul`).
+
+- `src/Dovahzul.*`: asks Skyrim Platform (`Dovahzul_GetActorFlags` in SkyrimPlatformImpl.dll) about each actor.
+  Wall crawling starts only on spiders this client simulates and ends when another machine takes the spider over;
+  IK legs are never put on a player's body (a player can wear a spider race).

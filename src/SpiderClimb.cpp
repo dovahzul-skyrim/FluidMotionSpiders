@@ -1,4 +1,5 @@
 #include "SpiderClimb.h"
+#include "Dovahzul.h"
 #include "AnimMath.h"
 #include "Config.h"
 #include "Host.h"
@@ -418,6 +419,9 @@ namespace SpiderClimb
 				if (!drop && c.pursue && !a->IsInCombat()) {
 					drop = "calm";
 				}
+				if (!drop && !Dovahzul::IsOurs(a)) {
+					drop = "remote";  // Dovahzul: another machine took over this spider; its position comes over the network
+				}
 			}
 			Raycast::Caster r;
 			if (!drop && !r.Init(a)) {
@@ -624,7 +628,7 @@ namespace SpiderClimb
 		bool Begin(RE::Actor* a, const V3& a_goal, RE::Actor* a_target, bool a_pursue, bool a_hold)
 		{
 			if (!On() || !a || !a->Is3DLoaded() || a->IsDead() || FindC(a->GetFormID()) || !SpiderLegs::Has(a->GetFormID()) ||
-				Host::Traversing(a->GetFormID())) {
+				Host::Traversing(a->GetFormID()) || !Dovahzul::IsOurs(a)) {
 				return false;
 			}
 			Raycast::Caster r;
@@ -677,7 +681,7 @@ namespace SpiderClimb
 			for (auto& h : lists->highActorHandles) {
 				auto  ptr = h.get();
 				auto* a = ptr.get();
-				if (!a || a == player || a->IsDead() || !a->Is3DLoaded() || !a->IsInCombat()) {
+				if (!a || a == player || a->IsDead() || !a->Is3DLoaded() || !a->IsInCombat() || !Dovahzul::IsOurs(a)) {
 					continue;
 				}
 				const RE::FormID id = a->GetFormID();
